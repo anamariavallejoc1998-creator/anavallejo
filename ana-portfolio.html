@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ana Maria Vallejo — CX &amp; Innovation Portfolio</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --black:#161311;--dark:#473f3a;--mid:#8a8079;--light:#d8d2cc;--rule:#ece7e1;
+  --bg:#f8f6f3;--white:#fff;
+  --magenta:#f9e3ef;--magenta-dk:#b8186f;
+  --teal:#e1f0ea;--teal-dk:#1f7a5c;
+  --moss:#e7ede4;--moss-dk:#3d5c2f;
+  --rose:#fbe5e1;--rose-dk:#c0392b;
+  --gold:#fdf0d8;--gold-dk:#a9740b;
+}
+html{scroll-behavior:smooth;}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;background:var(--white);color:var(--black);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,0.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);height:54px;padding:0 48px;display:flex;align-items:center;justify-content:space-between;}
+.nav-name{font-weight:600;font-size:14px;}
+.nav-links{display:flex;gap:28px;}
+.nav-links a{text-decoration:none;color:var(--mid);font-size:13px;letter-spacing:.03em;transition:color .15s;}
+.nav-links a:hover{color:var(--black);}
+
+#hero{max-width:960px;margin:0 auto;padding:128px 48px 64px;border-bottom:1px solid var(--rule);}
+.hero-tag{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin-bottom:14px;}
+.hero-name{font-size:clamp(36px,5vw,54px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:16px;}
+.hero-sub{font-size:18px;color:var(--dark);max-width:560px;line-height:1.55;margin-bottom:24px;}
+.hero-meta{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mid);}
+.hero-meta a{color:var(--black);text-decoration:underline;text-underline-offset:3px;}
+.hero-dots{display:flex;gap:6px;margin-top:22px;}
+.hero-dots span{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+.sw{max-width:960px;margin:0 auto;padding:64px 48px;}
+.sec-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mid);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:32px;}
+
+.badge{display:inline-block;width:fit-content;font-size:10px;letter-spacing:.09em;text-transform:uppercase;padding:3px 9px;border-radius:2px;margin-bottom:10px;font-weight:500;}
+.b-magenta{background:var(--magenta);color:var(--magenta-dk);}
+.b-teal{background:var(--teal);color:var(--teal-dk);}
+.b-moss{background:var(--moss);color:var(--moss-dk);}
+.b-rose{background:var(--rose);color:var(--rose-dk);}
+.b-gold{background:var(--gold);color:var(--gold-dk);}
+
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{font-size:10px;padding:3px 8px;background:var(--bg);color:var(--dark);border-radius:2px;}
+
+/* Featured (ventures) cards */
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:0 -48px;}
+.featured-card{cursor:pointer;background:var(--white);border:1px solid var(--rule);transition:background .15s;position:relative;display:flex;flex-direction:column;}
+.featured-card:hover{background:var(--bg);}
+.f-thumb-wrap{overflow:hidden;height:200px;background:var(--bg);flex-shrink:0;}
+.f-thumb{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform .4s ease;}
+.featured-card:hover .f-thumb{transform:scale(1.03);}
+.f-body{padding:28px 28px 36px;display:flex;flex-direction:column;gap:10px;}
+.f-title{font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.01em;}
+.f-sub{font-size:13px;color:var(--dark);line-height:1.55;flex-grow:1;}
+.f-cta{margin-top:8px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:var(--black);letter-spacing:.03em;text-transform:uppercase;opacity:0;transition:opacity .15s;}
+.featured-card:hover .f-cta{opacity:1;}
+
+/* Strategy project cards */
+.academic-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin:0 -48px;}
+.project-card{cursor:pointer;padding:26px 28px 36px;background:var(--white);border:1px solid var(--rule);transition:background .15s;position:relative;display:flex;flex-direction:column;gap:8px;}
+.project-card:hover{background:var(--bg);}
+.p-title{font-size:16px;font-weight:600;line-height:1.3;}
+.p-sub{font-size:12.5px;color:var(--dark);line-height:1.5;flex-grow:1;}
+.card-arrow{position:absolute;bottom:22px;right:22px;font-size:14px;color:var(--light);transition:color .2s,transform .2s;}
+.featured-card:hover .card-arrow,.project-card:hover .card-arrow{color:var(--black);transform:translateX(3px);}
+
+/* Credentials */
+.cred-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin:0 -48px;}
+.cred-card{padding:22px 24px;background:var(--white);border:1px solid var(--rule);}
+.cred-school{font-size:13px;font-weight:600;}
+.cred-deg{font-size:12px;color:var(--dark);margin-top:3px;}
+.cred-date{font-size:11px;color:var(--mid);margin-top:6px;}
+
+.tools-grid{display:flex;flex-wrap:wrap;gap:6px;}
+.tool-tag{font-size:12px;padding:5px 12px;background:var(--bg);color:var(--dark);border-radius:2px;}
+
+/* Modal overlay */
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:24px;}
+.overlay.active{display:flex;}
+.modal{background:var(--white);width:100%;max-width:820px;max-height:90vh;overflow-y:auto;border-radius:2px;}
+
+.modal-hd{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--rule);padding:13px 24px;display:flex;justify-content:space-between;align-items:center;}
+.modal-hd-lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);}
+.close-btn{background:none;border:none;cursor:pointer;font-size:22px;color:var(--mid);line-height:1;padding:2px 6px;}
+.close-btn:hover{color:var(--black);}
+
+.modal-static{padding:24px 32px 16px;border-bottom:1px solid var(--rule);}
+.m-title{font-size:26px;font-weight:700;margin-bottom:6px;line-height:1.2;}
+.m-static-text{font-size:14px;color:var(--dark);line-height:1.6;}
+.live-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--black);border:1px solid var(--black);padding:8px 14px;border-radius:2px;text-decoration:none;transition:background .15s,color .15s;}
+.live-link:hover{background:var(--black);color:var(--white);}
+
+.step-nav{display:flex;gap:6px;padding:14px 32px;flex-wrap:wrap;border-bottom:1px solid var(--rule);position:sticky;top:54px;background:var(--white);z-index:6;}
+.step-btn{font-size:11px;padding:5px 4px;border-radius:0;border:none;background:none;color:var(--mid);cursor:pointer;transition:all .15s;letter-spacing:.02em;white-space:nowrap;font-family:inherit;}
+.step-btn:hover{color:var(--black);}
+.step-btn.s-active{color:var(--black);font-weight:600;}
+
+.step-content-area{padding:28px 32px 8px;min-height:140px;}
+.step-content-area div{font-size:14px;line-height:1.8;color:var(--dark);}
+.step-content-area strong{color:var(--black);}
+.step-content-area em{color:var(--mid);font-style:italic;}
+
+.modal-tags{padding:0 32px 8px;display:flex;flex-wrap:wrap;gap:5px;}
+
+.modal-img-strip{padding:4px 32px 32px;}
+.img-strip-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:12px;}
+.img-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;}
+.img-strip::-webkit-scrollbar{height:4px;}
+.img-strip::-webkit-scrollbar-track{background:var(--bg);}
+.img-strip::-webkit-scrollbar-thumb{background:var(--light);border-radius:2px;}
+.img-thumb{flex-shrink:0;height:150px;width:auto;max-width:260px;object-fit:contain;background:var(--bg);border:1px solid var(--rule);border-radius:2px;cursor:pointer;transition:opacity .15s;}
+.img-thumb:hover{opacity:.82;}
+
+.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:999;align-items:center;justify-content:center;}
+.lightbox.lb-open{display:flex;}
+.lb-img{max-width:90vw;max-height:88vh;object-fit:contain;}
+.lb-close{position:fixed;top:20px;right:28px;font-size:30px;color:#fff;cursor:pointer;background:none;border:none;line-height:1;}
+.lb-prev,.lb-next{position:fixed;top:50%;transform:translateY(-50%);font-size:32px;color:#fff;cursor:pointer;background:none;border:none;padding:8px 20px;opacity:.6;}
+.lb-prev:hover,.lb-next:hover{opacity:1;}
+.lb-prev{left:8px;}
+.lb-next{right:8px;}
+.lb-counter{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);color:#aaa;font-size:12px;letter-spacing:.05em;}
+
+@media (max-width:680px){
+  nav{padding:0 20px;}
+  #hero{padding:108px 20px 48px;}
+  .sw{padding:48px 20px;}
+  .featured-grid,.academic-grid,.cred-grid{margin:0;grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Ana Maria Vallejo</span>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#credentials">Credentials</a>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-tag">Customer Experience &amp; Innovation Strategist · Founder</div>
+  <h1 class="hero-name">Ana Maria Vallejo</h1>
+  <p class="hero-sub">I help organizations and teams see people clearly enough to build something worth building. Across a founder consultancy, a healthtech venture, and applied strategy work, my approach stays the same: listen first, reframe the real problem, then design something people actually want — not just something that looks good in a deck.</p>
+  <p class="hero-sub">I'm completing a Master's in Customer Experience &amp; Innovation at IE Business School, splitting my time between launching Cala, my own consultancy in Ecuador, and leading growth strategy for an early-stage medtech venture.</p>
+  <div class="hero-meta">
+    <span>Master's in CX &amp; Innovation · IE Business School, Madrid</span>
+    <span>·</span>
+    <a href="mailto:anamariavallejoc1998@gmail.com">anamariavallejoc1998@gmail.com</a>
+    <span>·</span>
+    <a href="https://www.linkedin.com/in/anamariavallejoconstantine/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="hero-dots">
+    <span style="background:var(--magenta-dk)"></span>
+    <span style="background:var(--teal-dk)"></span>
+    <span style="background:var(--moss-dk)"></span>
+    <span style="background:var(--rose-dk)"></span>
+  </div>
+</section>
+
+<div class="sw" id="work">
+  <div class="sec-label">Work</div>
+
+  <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;">Ventures</div>
+  <div class="featured-grid" id="featuredGrid"></div>
+
+  <div style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mid);margin-top:48px;margin-bottom:16px;">Strategy &amp; Innovation Projects</div>
+  <div class="academic-grid" id="academicGrid"></div>
+</div>
+
+<div class="sw" id="credentials">
+  <div class="sec-label">Credentials</div>
+  <div class="cred-grid">
+    <div class="cred-card">
+      <div class="cred-school">IE Business School</div>
+      <div class="cred-deg">Master's in Customer Experience &amp; Innovation (MCXI)</div>
+      <div class="cred-date">2024 – 2026 · Madrid</div>
+    </div>
+    <div class="cred-card">
+      <div class="cred-school">Cala</div>
+      <div class="cred-deg">Founder — human-centered strategic innovation</div>
+      <div class="cred-date">Launching · Ecuador</div>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;">
+    <div class="sec-label">Methods &amp; Approach</div>
+    <div class="tools-grid">
+      <span class="tool-tag">Customer &amp; Employee Discovery</span>
+      <span class="tool-tag">Jobs-to-Be-Done</span>
+      <span class="tool-tag">Insight Sprints</span>
+      <span class="tool-tag">Service Design</span>
+      <span class="tool-tag">Persona Development</span>
+      <span class="tool-tag">Market Diagnosis</span>
+      <span class="tool-tag">Business Case Modeling</span>
+      <span class="tool-tag">Investor Pitch Decks</span>
+      <span class="tool-tag">CX/EX Diagnosis</span>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-hd">
+      <span class="modal-hd-lbl" id="mCat"></span>
+      <button class="close-btn" id="closeBtn">×</button>
+    </div>
+    <div class="modal-static">
+      <div class="m-title" id="mTitle"></div>
+      <div class="m-static-text" id="mStaticText"></div>
+      <div id="mLiveLink"></div>
+    </div>
+    <div class="step-nav" id="stepNav"></div>
+    <div class="step-content-area" id="stepContentArea"></div>
+    <div class="modal-tags" id="mModalTags"></div>
+    <div class="modal-img-strip" id="modalImgStrip"></div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">×</button>
+  <button class="lb-prev" id="lbPrev">&#8249;</button>
+  <img class="lb-img" id="lbImg" src="" alt="">
+  <button class="lb-next" id="lbNext">&#8250;</button>
+  <div class="lb-counter" id="lbCounter"></div>
+</div>
+
+<script>
+const featured = [
+  {
+    "id": "vitapass",
+    "title": "VitaPass",
+    "category": "Co-Founder Venture",
+    "categoryColor": "teal",
+    "subtitle": "An AI-driven medical passport, born from lived cross-border healthcare friction.",
+    "static": "A medical passport that travels with the patient — unifying fragmented records across public and private healthcare providers in Spain. Investor pitch, Seed 2026 — now live as a working prototype.",
+    "liveUrl": "https://vitapass.base44.app",
+    "liveLabel": "Try VitaPass Live",
+    "tags": ["Co-Founder", "Growth & Marketing Director", "Healthtech", "Investor Pitch", "B2B2C"],
+    "steps": [
+      {"title": "Problem", "content": "In Spain, 3.3 million people live with asthma, navigating public and private providers that don't share data, repeat the same tests, and reconstruct the same history at every appointment.<br><br>The cost: <strong>€1.48B a year</strong>, lost to information transfer gaps, duplicate tests, and delayed diagnoses. 1 in 5 medical errors trace back to missing patient information that already existed somewhere — it just wasn't visible."},
+      {"title": "Insight", "content": "Chronic patients in Spain want their medical information recognized across providers, because repeating their history costs time, pain, and money.<br><br>Public and private systems don't share the full picture, and patients carry the burden of stitching it back together themselves."},
+      {"title": "Solution", "content": "VitaPass is a medical passport that travels with the patient — a shareable, unified view of diagnoses, medications, test results, and allergies they own and control.<br><br>Built as a patient app and a doctor web dashboard, so any provider can see the complete picture in one tap."},
+      {"title": "Inside the App", "content": "Built and shipped as a working product, not just a deck.<br><br><strong>Home</strong> — a weekly Asthma Control Score, active medications at a glance, and known triggers.<br><strong>Medications</strong> — every inhaler logged with dosage, prescribing doctor, and a Private/Public toggle that decides what a provider can see.<br><strong>Share with Doctor</strong> — generates a temporary access code for a doctor portal, with a choice between the full record or a summary-only view.<br><strong>Emergency Card</strong> — a no-login view of current medications and allergies, visible the moment it matters most."},
+      {"title": "Business Model", "content": "Three revenue streams, three roles:<br><br><strong>B2C</strong> — €7.99/user/month freemium app, the user-acquisition and data engine.<br><strong>B2B</strong> — €0.40/patient/month per hospital or insurer contract, recurring and sticky.<br><strong>Data Insights</strong> — €5K+/month by Year 3, anonymized population data for research and pharma.<br><br>Unit economics: 5-year NPV of €145K, breakeven by Month 11, ~91% gross margin, CLV/CAC of 35× on the B2B side."},
+      {"title": "The Ask", "content": "Raising <strong>€150K for 20%</strong> of the company — €80K friends &amp; family plus €70K seed, equity split pro-rata to capital invested.<br><br>This funds a path to €1M ARR (90% recurring from B2B insurer contracts) and €151K EBIT by Year 3."},
+      {"title": "Team", "content": "Built and pitched alongside a six-person founding team: Stav Delmar (Product Director), Dario Molina (Regulatory &amp; Compliance Director), Claudia Thomas (BD Director), Cindia Escalante (Customer Success Director), Qaisar Al Jarah (Data &amp; Analytics Director), and Eva Carrasco Obregón (Clinical Operations Director).<br><br>My role: <strong>Growth &amp; Marketing Director</strong> — owning go-to-market, B2C acquisition strategy, and the investor narrative."}
+    ],
+    "images": ["assets/vitapass/slide-01.jpg","assets/vitapass/slide-03.jpg","assets/vitapass/slide-08.jpg","assets/vitapass/slide-14.jpg","assets/vitapass/slide-15.jpg","assets/vitapass/slide-22.jpg","assets/vitapass/slide-31.jpg","assets/vitapass/slide-37.jpg"]
+  }
+];
+
+const academic = [
+  {
+    "id": "lia-world",
+    "title": "Lia's World",
+    "category": "Product Design Concept",
+    "categoryColor": "gold",
+    "subtitle": "Gamifying a beginner's first investment, screen by screen, for the Banco Santander app.",
+    "static": "A gamified investing onboarding concept for the Banco Santander app, designed around Yu-kai Chou's Octalysis Framework — built end-to-end as a fully interactive prototype.",
+    "liveUrl": "https://shed-zero-06564251.figma.site",
+    "liveLabel": "Open Lia's World Live",
+    "tags": ["Product Design", "Gamification", "Octalysis Framework", "Fintech Concept"],
+    "steps": [
+      {"title": "The Brief", "content": "Design a mobile investment onboarding feature for the Banco Santander app: a gamified investing experience for complete beginners, built on Yu-kai Chou's Octalysis Framework — the 8 Core Drives behind why people stay engaged with a product."},
+      {"title": "Meet Lia", "content": "Lia is a fox 🦊 who personifies the user's financial future. She levels up as the user invests and learns — from <em>\"The Curious Beginner\"</em> to <em>\"The Strategist\"</em> — with a visible XP bar that turns progress into something felt, not just tracked."},
+      {"title": "The 7 Screens", "content": "Seven screens, fully built and clickable: <strong>Home</strong> (Lia's status + daily missions), <strong>Daily Quiz</strong> (bite-sized investing literacy), <strong>Quiz Result</strong>, <strong>Explore Investments</strong> (filterable fund cards), <strong>Investment Detail</strong>, <strong>Momentum Vault</strong> (a streak-based savings mechanic), and <strong>Lia Profile</strong> (avatar, stats, personality)."},
+      {"title": "The Octalysis Map", "content": "Every screen maps to one of the 8 Core Drives:<br><br><strong>Epic Meaning</strong> → Lia's story.<br><strong>Accomplishment</strong> → XP, levels, badges.<br><strong>Empowerment</strong> → a return simulator and dashboard.<br><strong>Ownership</strong> → avatar personalization.<br><strong>Social Influence</strong> → a friend activity feed.<br><strong>Scarcity</strong> → locked investment tiers.<br><strong>Unpredictability</strong> → fun facts and a lottery mechanic.<br><strong>Loss &amp; Avoidance</strong> → the Momentum Vault's streak-reset stakes."},
+      {"title": "Built, Not Just Mocked", "content": "Built end-to-end in Figma Make: 12 files, React Router navigation, all 7 screens live and clickable — not static frames.<br><br>Brand system: Santander red (#EC0000), dark navy (#1A1A2E), gold (#C8922A)."}
+    ]
+  },
+  {
+    "id": "spotify-unwrapped",
+    "title": "Spotify: Unwrapped",
+    "category": "Strategy & Innovation",
+    "categoryColor": "moss",
+    "subtitle": "Reframing 'reduce churn' into a live, social experience built on user fatigue, not price.",
+    "static": "Team project: how might we reduce Premium-to-Free churn at Spotify? Grounded in 91 surveys, 16 interviews, and 28 articles of primary and secondary research.",
+    "tags": ["Team Project", "Primary Research", "Concept Design", "Business Case"],
+    "steps": [
+      {"title": "The Brief", "content": "How might we reduce churn from Premium to Free?<br><br>Grounded in 91 surveys, 16 interviews, and 28 articles of primary and secondary research."},
+      {"title": "What We Found", "content": "87% of Premium users said they'd never considered switching, and 20% said nothing would make them switch — churn wasn't really a Premium-to-Free problem.<br><br>The real movement was users drifting to other platforms, and Spotify's own leadership called the free/ads side of the business <em>\"an execution challenge, not a strategy problem.\"</em><br><br>We reframed the brief: this is about <strong>user fatigue</strong>, not pricing."},
+      {"title": "The Persona", "content": "Julian, \"the Romantic\": <em>\"I feel like I'm missing real human connection through music — everything has become too individualistic.\"</em><br><br>The opportunity underneath: nostalgia, a longing for connection, and cheerfulness — feelings Spotify's product already creates (Wrapped, Blend) but never lets people experience together, in person."},
+      {"title": "The Concept", "content": "<strong>Spotify Unwrapped:</strong> an immersive, record-store-style summer activation in cities like Manchester, Miami, and Rio de Janeiro.<br><br>Blend booths, a lyric wall, a beat-match challenge, crowd playlist voting, and collectible stamps — built around Blend (Spotify's most social feature) and the spirit of Wrapped, but live and shared."},
+      {"title": "Business Case", "content": "Modeled as a 3-week pilot: £291,735 all-in cost against £208,938 in projected revenue — a planned £90,842 Year 1 investment in brand, scaling to a 3-city rollout (+£113,517 profit) and a 5-city rollout (+£1,224,368 profit) by Year 3.<br><br>Success metrics: 25.2K attendees, 774 Free-to-Premium conversions, 195 Premium churn saves, 544K earned impressions, £90K in sponsorship revenue."}
+    ],
+    "images": ["assets/spotify/slide-02.jpg","assets/spotify/slide-04.jpg","assets/spotify/slide-05.jpg","assets/spotify/slide-11.jpg","assets/spotify/slide-13.jpg","assets/spotify/slide-16.jpg","assets/spotify/slide-19.jpg","assets/spotify/slide-37.jpg"]
+  },
+  {
+    "id": "boutique",
+    "title": "Cala",
+    "category": "Founder Venture",
+    "categoryColor": "magenta",
+    "subtitle": "Cala helps Ecuadorian companies see people clearly through depth as a competitive advantage.",
+    "static": "Cala is a boutique consultancy built to turn customer and employee understanding into better products, better services, and more meaningful growth. Founded by Ana Maria Vallejo, opening in Ecuador.",
+    "tags": ["Founder", "Human-Centered Strategy", "CX/EX Diagnosis", "Service Design", "Ecuador"],
+    "steps": [
+      {"title": "The Idea", "content": "The name: <strong>Cala</strong> — Spanish for a hidden cove, calm on the surface, deep underneath. That's the proposition: <strong>depth as a competitive advantage.</strong><br><br>Cala is a boutique consultancy built to turn customer and employee understanding into better products, better services, and more meaningful growth. Opening in Ecuador, founded on purpose-led innovation."},
+      {"title": "The Market Wound", "content": "Companies do not fail because they lack ideas. They fail because they misread people.<br><br>Most organizations jump to campaigns, technology, or process change before understanding what customers need, what employees experience, and what the system is really asking for.<br><br>The opening: a trusted partner that makes the invisible system visible before money is spent on the wrong solution."},
+      {"title": "The Method", "content": "Cala is a practice for human-centered strategic innovation. Small by design, high-trust by nature.<br><br><strong>Listen</strong> — customer and employee discovery.<br><strong>Frame</strong> — systems, tensions, and opportunity maps.<br><strong>Create</strong> — concepts, services, and pilots that can move.<br><br>Core offers: insight sprints, CX/EX diagnosis, service redesign, innovation workshops, opportunity roadmaps."},
+      {"title": "Founder Edge", "content": "My journey is the product: strategic thinking, customer experience, innovation, and a purpose that refuses shallow change.<br><br><strong>Purpose</strong> — I help organizations improve products, services, and experiences through deeper understanding of needs.<br><strong>Method</strong> — I use structured exploration to reveal tensions, reframe questions, and turn complexity into direction.<br><strong>Judgment</strong> — I bring the human lens: customers, employees, culture, meaning, and what change will actually feel like."},
+      {"title": "The Ask", "content": "Investing in the launch of a small practice with outsized trust, sequenced on an impact × effort map.<br><br><strong>Do first:</strong> brand &amp; launch narrative, first investor-ready materials.<br><strong>Big bets:</strong> three paid pilots with Ecuadorian organizations, a diagnostic &amp; workshop toolkit.<br><strong>Fill-ins:</strong> pilot case studies, first published case story.<br><br>Return logic: trust compounds into referrals, repeatable IP, and measurable impact."}
+    ],
+    "images": ["assets/boutique/slide-1.jpg","assets/boutique/slide-2.jpg","assets/boutique/slide-3.jpg","assets/boutique/slide-4.jpg","assets/boutique/slide-5.jpg"]
+  },
+  {
+    "id": "dia-menu",
+    "title": "DIA: Menú del Día",
+    "category": "Strategy & Innovation",
+    "categoryColor": "rose",
+    "subtitle": "Turning near-expiry surplus into a daily €4.50 in-store kitchen — from revival to regeneration.",
+    "static": "Team project: a disruptive product-portfolio concept for DIA, Spain's proximity & discount supermarket chain, addressing stalled growth and the rise of foodservice over grocery.",
+    "tags": ["Team Project", "Market Diagnosis", "Disruptive Concept", "Launch Strategy"],
+    "steps": [
+      {"title": "The Diagnosis", "content": "Spain's proximity &amp; discount supermarket category is worth €80B and growing — 850 new stores opened in 2025, and 56% of Spaniards walk to their store. But DIA holds just 5.2% share against Lidl's 6.9%, while Mercadona and Carrefour dominate the adjacent supermarket category.<br><br>Meanwhile, foodservice is outgrowing grocery: 82% of Gen Z eat ready-to-eat meals monthly or more, and the line between convenience and foodservice is blurring."},
+      {"title": "Who It's Failing", "content": "Sofia, an urban Gen Z shopper: <em>\"I need to eat well and feel good about what I'm buying, without spending money I don't have.\"</em> She defaults to the bar next door out of convenience.<br><br>Carlos, a millennial parent: <em>\"I need to feed my family something decent on a Tuesday night without planning it three days in advance.\"</em> He throws away fresh produce every week because nothing fits."},
+      {"title": "The Concept", "content": "<strong>Menú del Día:</strong> a 10m² in-store kitchen where one operative cooks a full menú — starter, main, dessert, drink — from stock that's 24–48 hours from its sell-by date, for under €4.50.<br><br>The rule: supply shapes the menu, not the other way around. It breaks the category's logic — selling cooked meals instead of products, turning near-date stock into raw material instead of loss, and competing on experience instead of price."},
+      {"title": "How It Works", "content": "A five-step loop:<br><br>1. The store system flags near-date stock<br>2. Kitchen-usable items route to the COCINA station instead of the markdown bin<br>3. One cook builds 3–5 dishes from a flexible recipe library<br>4. The menu posts to the counter board and the DIA app<br>5. Customers walk in or pre-order for pickup<br><br>A reason to visit daily, not weekly."},
+      {"title": "Launch Strategy", "content": "<strong>Phase 1:</strong> 5 pilot stores in Madrid (Malasaña, Lavapiés, Argüelles for office/student lunch traffic; Alcorcón, Leganés for family dinners), targeting 40–100 menús/day.<br><br><strong>Phase 2:</strong> 50 stores across Madrid, Barcelona &amp; Valencia with full DIA app integration.<br><br><strong>Phase 3:</strong> 200 stores nationally, adding catering micro-contracts and an \"Imperfecto pero bueno\" discount line for near-date goods."}
+    ],
+    "images": ["assets/dia/slide-01.jpg","assets/dia/slide-22.jpg","assets/dia/slide-28.jpg","assets/dia/slide-33.jpg","assets/dia/slide-39.jpg","assets/dia/slide-44.jpg","assets/dia/slide-46.jpg"]
+  }
+];
+
+const bc = {magenta:'b-magenta',teal:'b-teal',moss:'b-moss',rose:'b-rose',gold:'b-gold'};
+
+// Featured cards
+const fg = document.getElementById('featuredGrid');
+featured.forEach(p => {
+  const badgeCls = bc[p.categoryColor]||'b-gold';
+  const card = document.createElement('div');
+  card.className = 'featured-card';
+  const thumbHtml = (p.images && p.images[0])
+    ? '<div class="f-thumb-wrap"><img class="f-thumb" src="'+p.images[0]+'" alt=""></div>' : '';
+  card.innerHTML = thumbHtml + `
+    <div class="f-body">
+      <span class="badge ${badgeCls}">${p.category}</span>
+      <div class="f-title">${p.title}</div>
+      <div class="f-sub">${p.subtitle}</div>
+      <div class="tags">${p.tags.slice(0,4).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="f-cta">View case study <span>→</span></div>
+    </div>`;
+  card.addEventListener('click', ()=>openModal(p));
+  fg.appendChild(card);
+});
+
+// Strategy project cards
+const ag = document.getElementById('academicGrid');
+academic.forEach(p => {
+  const badgeCls = bc[p.categoryColor]||'b-gold';
+  const card = document.createElement('div');
+  card.className = 'project-card';
+  card.innerHTML = `
+    <span class="badge ${badgeCls}">${p.category}</span>
+    <div class="p-title">${p.title}</div>
+    <div class="p-sub">${p.subtitle}</div>
+    <div class="tags">${p.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    <span class="card-arrow">→</span>`;
+  card.addEventListener('click', ()=>openModal(p));
+  ag.appendChild(card);
+});
+
+// Modal
+let lbImgs=[], lbIdx=0;
+
+function openModal(p) {
+  document.getElementById('mCat').textContent = p.category;
+  document.getElementById('mTitle').textContent = p.title;
+  document.getElementById('mStaticText').textContent = p.static || p.subtitle || '';
+
+  const liveWrap = document.getElementById('mLiveLink');
+  liveWrap.innerHTML = p.liveUrl
+    ? `<a href="${p.liveUrl}" target="_blank" rel="noopener" class="live-link">${p.liveLabel || 'View Live Prototype'} <span>→</span></a>`
+    : '';
+
+  const nav = document.getElementById('stepNav');
+  const content = document.getElementById('stepContentArea');
+  nav.innerHTML = ''; content.innerHTML = '';
+
+  const steps = p.steps || [];
+  function showStep(idx) {
+    document.querySelectorAll('.step-btn').forEach((b,i)=>b.classList.toggle('s-active',i===idx));
+    content.innerHTML = steps[idx] ? `<div>${steps[idx].content}</div>` : '';
+  }
+  steps.forEach((s,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'step-btn'+(i===0?' s-active':'');
+    btn.textContent = s.title + (i < steps.length-1 ? '  →' : '');
+    btn.onclick = ()=>showStep(i);
+    nav.appendChild(btn);
+  });
+  if (steps.length) showStep(0);
+
+  const tagsEl = document.getElementById('mModalTags');
+  tagsEl.innerHTML = (p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('');
+
+  lbImgs = p.images || [];
+  const strip = document.getElementById('modalImgStrip');
+  if (lbImgs.length) {
+    strip.innerHTML = '<div class="img-strip-label">Project Visuals</div><div class="img-strip" id="imgStrip"></div>';
+    const row = document.getElementById('imgStrip');
+    lbImgs.forEach((src,i) => {
+      const img = document.createElement('img');
+      img.className='img-thumb'; img.src=src;
+      img.onclick=()=>openLightbox(i);
+      row.appendChild(img);
+    });
+  } else { strip.innerHTML=''; }
+
+  document.getElementById('overlay').classList.add('active');
+  document.body.style.overflow='hidden';
+}
+
+function closeModal() {
+  document.getElementById('overlay').classList.remove('active');
+  document.body.style.overflow='';
+}
+
+function openLightbox(idx) {
+  lbIdx=idx;
+  document.getElementById('lbImg').src=lbImgs[idx];
+  document.getElementById('lbCounter').textContent=(idx+1)+' / '+lbImgs.length;
+  document.getElementById('lightbox').classList.add('lb-open');
+}
+
+document.getElementById('closeBtn').onclick=closeModal;
+document.getElementById('overlay').onclick=e=>{if(e.target===document.getElementById('overlay'))closeModal();};
+document.getElementById('lbClose').onclick=()=>document.getElementById('lightbox').classList.remove('lb-open');
+document.getElementById('lbPrev').onclick=()=>openLightbox((lbIdx-1+lbImgs.length)%lbImgs.length);
+document.getElementById('lbNext').onclick=()=>openLightbox((lbIdx+1)%lbImgs.length);
+document.getElementById('lightbox').onclick=e=>{if(e.target===document.getElementById('lightbox'))document.getElementById('lightbox').classList.remove('lb-open');};
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();document.getElementById('lightbox').classList.remove('lb-open');}
+  if(document.getElementById('lightbox').classList.contains('lb-open')){
+    if(e.key==='ArrowLeft')openLightbox((lbIdx-1+lbImgs.length)%lbImgs.length);
+    if(e.key==='ArrowRight')openLightbox((lbIdx+1)%lbImgs.length);
+  }
+});
+</script>
+</body>
+</html>
